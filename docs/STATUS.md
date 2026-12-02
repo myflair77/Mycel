@@ -627,3 +627,9 @@ Google Calendar 연동 1단계: 개인 일정 단건 조회 RPC 0031 추가. 운
 - 로컬 fixture 브라우저에서 일반 및 투영 표 마우스 리사이즈, CDP 터치 리사이즈, 좁은 컨테이너 2px 간격·가로 스크롤, 읽기 전환, 셀 서식·댓글 대상 확인. 실제 모바일 기기 및 운영 사용자 댓글 작성 테스트는 하지 않음.
 
 - 배포 완료: Sites v114, 소스 f39b32e044b379c501671cd85c16c8cf8b18cd02. GitHub main 푸시 및 서버 빌드 배포 succeeded 확인. 타입 검사·관련 테스트 29개 통과. 운영 SQL 읽기 검증에서 table_quotes_enabled=true, authenticated_allowed=true, anon_allowed=false 확인.
+
+## 2026-12-02 editor presentation and list fixes
+- Mobile task checkboxes align to the center of the first text line instead of a fixed top margin. Creation/modification metadata uses two rows on every viewport.
+- Added all-comments entry, separate checklist/todo strike modes, 3–5 column commands, and corrected first-list-item inline comment owner IDs. Table range selection uses one outer outline.
+- Validation: existing 73 files / 282 tests passed; 2 additional regressions for checked-state preservation and five-column limits passed (targeted 9 tests). TypeScript and production build passed. Physical mobile/browser visual verification was not performed in this release.
+- Pending separately: nested quote/callout operations, block reorder scroll restoration, quote-size controls, block-link return navigation, image crop drag fix. Math helper remains a design proposal. These are not claimed complete by this release.

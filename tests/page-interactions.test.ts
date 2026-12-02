@@ -17,3 +17,11 @@ it('uses unicode positions and refuses ambiguous changed quotes',()=>{
  expect(locateQuote('안녕 😀 함께 일해요',anchor,2)).toEqual([6,8]);
  expect(locateQuote('반복 반복',{quote:'반복',start:0,end:2,version:1,prefix:'',suffix:''},2)).toBeNull();
 });
+
+it('supports five columns and refuses a sixth without losing content',()=>{
+ let next=['a','b','c','d','e','f'].map(id=>({id,content:{text:id} as any}));
+ for(const id of ['b','c','d','e'])next=arrangeBlocks(next,id,'a',true,1);
+ expect(new Set(next.filter(b=>b.content._layout).map(b=>b.content._layout.column)).size).toBe(5);
+ expect(()=>arrangeBlocks(next,'f','a',true,1)).toThrow();
+ expect(next.map(b=>b.content.text).sort()).toEqual(['a','b','c','d','e','f']);
+});

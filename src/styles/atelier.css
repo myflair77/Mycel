@@ -402,8 +402,8 @@ button:disabled{cursor:default}
 .page-editor .tiptap a{color:#3264bd;text-decoration:underline}
 .page-editor .tiptap ul[data-type=taskList]{list-style:none;padding:0}
 .page-editor .tiptap li[data-type=taskItem]{display:flex;align-items:flex-start;gap:9px}
-.page-editor .tiptap li[data-type=taskItem]>label{flex:none;margin:0;padding:0;display:block}
-.page-editor .tiptap li[data-type=taskItem]>label input{width:16px;height:16px;min-height:0;margin-top:6px}
+.page-editor .tiptap li[data-type=taskItem]>label{flex:none;margin:0;padding:0;display:flex;align-items:center;height:1.65em}
+.page-editor .tiptap li[data-type=taskItem]>label input{width:16px;height:16px;min-height:0;margin:0;flex:none}
 .page-editor .tiptap li[data-type=taskItem]>div{flex:1;min-width:0}
 .page-editor .tiptap .is-empty:before{content:attr(data-placeholder);color:#929aa8;float:left;height:0;pointer-events:none}
 .page-editor .tiptap table{border-collapse:collapse;table-layout:fixed;width:100%;margin:.5em 0}
@@ -1127,3 +1127,11 @@ button:disabled{cursor:default}
 .editor-menu.projected-cell-toolbar{width:max-content;max-height:calc(100vh - 16px);overflow:auto}.editor-menu.projected-cell-toolbar>button{width:auto;flex:none;display:inline-flex;align-items:center;justify-content:center}.editor-menu.projected-cell-toolbar .projected-cell-colors{width:250px}.editor-menu.projected-cell-toolbar .projected-cell-colors button{width:28px;flex:none;display:inline-flex;align-items:center;justify-content:center}
 
 .editor-menu.projected-cell-toolbar{width:280px}.projected-cell-toolbar .projected-cell-colors{min-width:0;max-width:100%}
+
+/* Shared note controls and selection boundaries. */
+.app .note-meta-actions .document-dates{grid-template-columns:max-content max-content}.app .note-meta-actions .document-date-updated.document-date-label{margin-left:0}
+
+.page-editor .tiptap li[data-type=taskItem][data-strike-completed=true][data-checked=true]>div>p{text-decoration:line-through;color:var(--muted)}
+.page-editor .tiptap blockquote[data-quote-size=large]{font-size:1.2em}.page-editor .tiptap blockquote[data-quote-size=larger]{font-size:1.4em}
+.page-editor .tiptap .selectedCell,.page-editor .tiptap td.active-table-cell,.page-editor .tiptap th.active-table-cell{box-shadow:none}
+.table-selection-outline{position:absolute;border:2px solid #528bda;box-sizing:border-box;pointer-events:none;z-index:40}

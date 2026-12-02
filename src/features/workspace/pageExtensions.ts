@@ -38,7 +38,7 @@ export const Identity=Extension.create({
  addProseMirrorPlugins(){return [new Plugin({appendTransaction(transactions,_old,state){if(!transactions.some(t=>t.docChanged))return null;const seen=new Set<string>(),tr=state.tr;state.doc.descendants((n,p)=>{if(!types.includes(n.type.name))return;let id=n.attrs.id;if(!id||seen.has(id)){id=crypto.randomUUID();tr.setNodeMarkup(p,undefined,{...n.attrs,id})}seen.add(id)});return tr.docChanged?tr:null}})]}
 });
 export const Comments=Extension.create({name:'pageComments',addProseMirrorPlugins(){return [new Plugin({key:commentKey,state:{init:()=>DecorationSet.empty,apply(tr,old){const spans=tr.getMeta(commentKey);return spans?DecorationSet.create(tr.doc,spans.map((s:any)=>s.block?Decoration.node(s.from,s.to,{'class':'page-block-comment-mark','data-comment-id':s.id}):Decoration.inline(s.from,s.to,{'class':'page-comment-mark','data-comment-id':s.id}))):old.map(tr.mapping,tr.doc)}},props:{decorations:state=>commentKey.getState(state)}})]}});
-export const Columns=TipNode.create({name:'columns',group:'block',content:'column{2,4}',isolating:true,parseHTML:()=>[{tag:'div[data-columns]'}],renderHTML:({HTMLAttributes})=>['div',mergeAttributes(HTMLAttributes,{'data-columns':'','class':'editor-columns'}),0]});
+export const Columns=TipNode.create({name:'columns',group:'block',content:'column{2,5}',isolating:true,parseHTML:()=>[{tag:'div[data-columns]'}],renderHTML:({HTMLAttributes})=>['div',mergeAttributes(HTMLAttributes,{'data-columns':'','class':'editor-columns'}),0]});
 export const Column=TipNode.create({
  name:'column',content:'block+',isolating:true,
  addAttributes(){return {width:{default:50,parseHTML:e=>Number(e.getAttribute('data-width'))||50,renderHTML:a=>({'data-width':a.width,style:'flex-basis:'+a.width+'%'})}}},
@@ -67,4 +67,4 @@ export function blockPositions(editor:Editor){
  const add=(n:any,pos:number)=>{if(['bulletList','orderedList','taskList'].includes(n.type.name)){n.forEach((item:any,offset:number,index:number)=>entries.push({id:index===0?n.attrs.id:item.attrs.id,pos:pos+offset+1,node:item}))}else entries.push({id:n.attrs.id,pos,node:n})};
  editor.state.doc.forEach((n,pos)=>{if(n.type.name==='columns'){n.forEach((col,offset)=>col.forEach((b,bo)=>add(b,pos+offset+bo+2)))}else add(n,pos)});return entries
 }
-export function selectionQuote(editor:Editor,range:{from:number;to:number}=editor.state.selection){const {from,to}=range;if(from===to)return null;const b=blockPositions(editor).find(b=>from>b.pos&&to<=b.pos+b.node.nodeSize-1);return b?quoteInBlock(b.node,b.pos,from,to):null}
+export function selectionQuote(editor:Editor,range:{from:number;to:number}=editor.state.selection){const {from,to}=range;if(from===to)return null;const b=blockPositions(editor).find(b=>from>b.pos&&to<=b.pos+b.node.nodeSize-1);if(!b)return null;const q=quoteInBlock(b.node,b.pos,from,to);return q?{...q,blockId:b.id}:null}

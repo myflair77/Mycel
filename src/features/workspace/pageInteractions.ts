@@ -23,7 +23,7 @@ export function arrangeBlocks<T extends {id:string;content:any}>(blocks:T[],sour
  const layout=anchor.content._layout;
  if(side){
   const group=layout?.group??target,columns=[...new Set(next.filter(b=>b.content._layout?.group===group).map(b=>b.content._layout.column))].sort((a:any,b:any)=>a-b) as number[];
-  const count=columns.length||1;if(count>=4)throw Error('한 행에는 최대 4개 열을 배치할 수 있습니다.');
+  const count=columns.length||1;if(count>=5)throw Error('한 행에는 최대 5개 열을 배치할 수 있습니다.');
   const index=(layout?.column??0)+(side>0?1:0);
   for(const b of next){if(b.id===target&&!layout)b.content._layout={group,column:side<0?1:0,width:50};else if(b.content._layout?.group===group)b.content._layout={group,column:b.content._layout.column+(b.content._layout.column>=index?1:0),width:100/(count+1)}}
   copy.content._layout={group,column:index,width:100/(count+1)};

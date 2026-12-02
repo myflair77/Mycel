@@ -30,3 +30,14 @@ it('round trips a callout icon, colors and nested content, then unwraps without 
  const original=uniqueIds(schema.nodes.doc.create(null,node).toJSON());const restored=schema.nodeFromJSON(blocksToDoc(docToBlocks(original)));expect(restored.toJSON()).toEqual(original);
  let s=state([node]);expect(convertBlock(s,0,'text','box',tr=>s=s.apply(tr))).toBe(true);expect(s.doc.child(0).textContent).toBe('Notice');expect(s.doc.child(0).attrs.blockText).toBe('red');expect(s.doc.child(1).attrs.fileId).toBe('attachment');
 });
+
+it('switches checklist strike mode without losing checked state or rich text',()=>{
+ const item=schema.nodes.taskItem.create({checked:true,id:'task'},p('Done'));
+ let s=state([schema.nodes.taskList.create({id:'tasks'},item)]);
+ for(const target of ['todo','check'] as const){
+  expect(convertBlock(s,1,target,'tasks',tr=>s=s.apply(tr))).toBe(true);
+  s.doc.check();const task=s.doc.firstChild!.firstChild!;
+  expect(task.attrs.checked).toBe(true);expect(task.attrs.strikeCompleted).toBe(target==='todo');
+  expect(task.textContent).toBe('Done');expect(task.firstChild!.firstChild!.marks).toHaveLength(2);
+ }
+});

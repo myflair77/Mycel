@@ -81,3 +81,7 @@
 - 언급은 ID와 표시 이름을 보관하며 렌더링 시 현재 공간/권한으로 이름을 확인한다. 날짜는 지역 달력 기준 절대 날짜로 저장한다.
 - 내부 블록 URL은 클릭 시 읽기 전용 미리보기를 연다. 본문에는 앞 30자의 자동 표시 또는 사용자가 지정한 이름을 사용한다. 원본 위치 이동은 별도 버튼으로 수행한다.
 - 이미지의 폭과 좌우/가운데 맞춤은 기존 블록 속성에 보관한다. 원본 파일을 변형하지 않고 가로세로 비율을 유지한다.
+## 2026-12-02 task checkbox alignment and editor display
+- Task labels occupy the first text line height (1.65em) and center a fixed-size checkbox; multiline content does not center the checkbox across the entire item.
+- Existing task items default to checklist (no strike). Explicit todo conversion preserves checked state and rich text while enabling strike-through.
+- Creation/modification metadata remains stacked for desktop, tablet and phone. Multi-cell selection has a single range outline.
