@@ -7,12 +7,15 @@ import {extensions} from '../src/features/workspace/pageExtensions';
 import {pageEnter,pageBackspace} from '../src/features/workspace/pageEnter';
 const schema=getSchema(extensions());
 const p=(text:string)=>schema.nodes.paragraph.create(null,text?schema.text(text):null);
-it('leaves a completed quote immediately before the following block',()=>{
- const doc=schema.nodes.doc.create(null,[schema.nodes.blockquote.create(null,p('quote')),p('following')]);
+it('keeps nonempty quote Enter nested and exits only an empty last block',()=>{
+ const quote=schema.nodes.blockquote.create(null,[p('quote'),p('')]),doc=schema.nodes.doc.create(null,[quote,p('following')]);
  let state=EditorState.create({schema,doc,selection:TextSelection.create(doc,7)});
- expect(pageEnter(state,tr=>{state=state.apply(tr)})).toBe(true);
- expect(state.doc.child(1).type.name).toBe('paragraph');expect(state.doc.child(1).textContent).toBe('');expect(state.doc.child(2).textContent).toBe('following');expect(state.selection.$from.parent.textContent).toBe('');
+ expect(pageEnter(state)).toBe(false);
+ state=state.apply(state.tr.setSelection(TextSelection.create(doc,9)));
+ expect(pageEnter(state,tr=>state=state.apply(tr))).toBe(true);
+ expect(state.doc.child(0).textContent).toBe('quote');expect(state.doc.child(1).textContent).toBe('');expect(state.doc.child(2).textContent).toBe('following');
 });
+
 it('moves vertically in tables without inserting rows or splitting cell text',()=>{
  const cell=(t:string)=>schema.nodes.tableCell.create(null,p(t));const row=(a:string,b:string)=>schema.nodes.tableRow.create(null,[cell(a),cell(b)]);
  const doc=schema.nodes.doc.create(null,[schema.nodes.table.create(null,[row('a','b'),row('c','d')])]);

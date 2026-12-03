@@ -18,13 +18,8 @@ export const pageEnter:Command=(state,dispatch)=>{
   }
  }
  for(let d=$from.depth;d>0;d--){if($from.node(d).type.name==='callout'&&$from.parent.content.size===0&&$from.pos===$from.end(d)-1)return lift(state,dispatch)}
- if($from.parentOffset===$from.parent.content.size){
-  for(let d=$from.depth;d>0;d--){if($from.node(d).type.name==='blockquote'&&$from.pos===$from.end(d)-1){
-   const pos=$from.after(d),paragraph=state.schema.nodes.paragraph.create();
-   if(dispatch){const tr=state.tr.insert(pos,paragraph);dispatch(tr.setSelection(TextSelection.create(tr.doc,pos+1)).scrollIntoView())}
-   return true;
-  }}
- }
+ if($from.parent.content.size===0){for(let d=$from.depth;d>0;d--){if($from.node(d).type.name==='blockquote'&&$from.pos===$from.end(d)-1)return lift(state,dispatch)}}
+
  return false;
 };
 

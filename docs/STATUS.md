@@ -633,3 +633,9 @@ Google Calendar 연동 1단계: 개인 일정 단건 조회 RPC 0031 추가. 운
 - Added all-comments entry, separate checklist/todo strike modes, 3–5 column commands, and corrected first-list-item inline comment owner IDs. Table range selection uses one outer outline.
 - Validation: existing 73 files / 282 tests passed; 2 additional regressions for checked-state preservation and five-column limits passed (targeted 9 tests). TypeScript and production build passed. Physical mobile/browser visual verification was not performed in this release.
 - Pending separately: nested quote/callout operations, block reorder scroll restoration, quote-size controls, block-link return navigation, image crop drag fix. Math helper remains a design proposal. These are not claimed complete by this release.
+
+## 2026-12-03 누락 기능 재점검
+- 중첩 블록 조작/들여쓰기, 인용 크기 메뉴, 수학 공식·도움말, 이미지 자르기, 블록 링크 복귀, 드래그 후 스크롤 유지 구현.
+- 정렬 표의 선택 변경에서 불필요하게 DOM을 교체하여 클릭·편집이 사라지는 문제 수정. 편집 중 정렬 메뉴 클릭도 보존.
+- 기존 모든 댓글·목록 댓글·체크리스트 구분·3~5단·셀 범위 선택·날짜 두 줄 표시를 에고라이트로 재점검.
+- 구체적인 측정과 실제 서버/로컬 검증 구분은 VERIFICATION-2026-12-03.md 참조.

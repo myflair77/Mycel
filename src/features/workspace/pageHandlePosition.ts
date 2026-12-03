@@ -1,6 +1,6 @@
 /** All blocks in a column share a gutter, independent of list/table indentation. */
 export function pageHandlePosition(block:HTMLElement, editor:HTMLElement, wrapper:HTMLElement){
- const column=block.closest<HTMLElement>('.editor-column-content')??editor;
+ const column=block.parentElement?.closest<HTMLElement>('.note-callout-content,blockquote,.block-nest,.toggle-body,.editor-column-content')??editor;
  const columnRect=column.getBoundingClientRect(),columnStyle=getComputedStyle(column);
  const origin=wrapper.getBoundingClientRect();
  const projected=block.querySelector<HTMLElement>('.personal-table-result');

@@ -1,3 +1,4 @@
+import {editableBlocks} from './nestedBlocks';
 import {Extension} from '@tiptap/core';
 import {Plugin,PluginKey,NodeSelection,type EditorState} from '@tiptap/pm/state';
 import {Decoration,DecorationSet} from '@tiptap/pm/view';
@@ -7,6 +8,7 @@ export const activeBlockKey=new PluginKey<BlockRange|null>('editingBlock');
 export function editingBlockRange(state:EditorState){
  if(state.selection instanceof NodeSelection){return state.selection.node.type.name==='syncedBlock'?null:{from:state.selection.from,to:state.selection.to}}
  const {$from}=state.selection;if(!$from.depth)return null;
+ const nested=editableBlocks(state.doc).find(b=>$from.pos>b.pos&&$from.pos<b.pos+b.node.nodeSize);if(nested)return {from:nested.pos,to:nested.pos+nested.node.nodeSize};
  let depth=1;if($from.node(1).type.name==='columns'){if($from.depth<3)return null;depth=3}
  if(['bulletList','orderedList','taskList'].includes($from.node(depth).type.name)&&$from.depth>depth)depth++;
  const node=$from.node(depth);if(node.type.name==='syncedBlock')return null;
@@ -19,6 +21,7 @@ export const ActiveBlock=Extension.create({name:'editingBlock',addProseMirrorPlu
  const track=(event:Event)=>{const element=event.target;if(!(element instanceof Element))return;const target=element instanceof HTMLElement?element:element.parentElement;if(!target)return;
   if(view.dom.contains(target)){
    if(target.closest('.note-synced-block')){set(null);return}
+   const nested=editableBlocks(view.state.doc).find(b=>{const el=view.nodeDOM(b.pos);return el instanceof HTMLElement&&el.contains(target)});if(nested){set({from:nested.pos,to:nested.pos+nested.node.nodeSize});return}
    let block:HTMLElement|null=target;while(block&&block.parentElement!==view.dom&&!block.parentElement?.classList.contains('editor-column-content'))block=block.parentElement;
    const item=target.closest<HTMLElement>('li');if(item&&block?.contains(item))block=item;
    const id=block?.dataset.blockId;let range:BlockRange|null=null;if(id)view.state.doc.descendants((node,pos)=>{if(node.attrs.id===id)range={from:pos,to:pos+node.nodeSize}});set(range);return

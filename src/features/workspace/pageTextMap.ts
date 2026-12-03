@@ -1,6 +1,6 @@
 import type {Node as PMNode} from '@tiptap/pm/model';
 import {plain} from './pageDocument';
-const separated=new Set(['callout','noteTabs','noteTab','toggleBlock','toggleBody','bulletList','orderedList','taskList','blockquote','table','tableRow','listItem','taskItem','tableCell','tableHeader']);
+const separated=new Set(['blockNest','callout','noteTabs','noteTab','toggleBlock','toggleBody','bulletList','orderedList','taskList','blockquote','table','tableRow','listItem','taskItem','tableCell','tableHeader']);
 export function blockTextMap(node:PMNode,position:number){let text='';const ranges:({from:number;to:number}|null)[]=[];
  const walk=(n:PMNode,pos:number)=>{if(n.isText){for(let i=0;i<n.text!.length;i++){text+=n.text![i];ranges.push({from:pos+i,to:pos+i+1})}return}if(n.isLeaf){const value=plain(n.toJSON());text+=value;for(let i=0;i<value.length;i++)ranges.push({from:pos,to:pos+n.nodeSize});return}n.forEach((child,offset,index)=>{if(index&&separated.has(n.type.name)){text+='\n';ranges.push(null)}walk(child,pos+1+offset)})};walk(node,position);return {text,ranges};
 }

@@ -85,3 +85,10 @@
 - Task labels occupy the first text line height (1.65em) and center a fixed-size checkbox; multiline content does not center the checkbox across the entire item.
 - Existing task items default to checklist (no strike). Explicit todo conversion preserves checked state and rich text while enabling strike-through.
 - Creation/modification metadata remains stacked for desktop, tablet and phone. Multi-cell selection has a single range outline.
+
+## 2026-12-03 중첩 블록과 편집 안정성
+- 저장 블록의 경계와 UI에서 조작하는 자식 블록의 경계를 구분한다. 자식 ID는 rich JSON에 유지하고 기존 RPC 저장 단위는 유지한다.
+- 일반 문단 수준 변경은 blockNest, 인용/콜아웃/토글 안으로 이동은 해당 컨테이너의 자식으로 표현한다.
+- 전체 문서 변경은 기존 활성 블록과 스크롤을 복원하며 자동 하단 이동을 요청하지 않는다.
+- 수학식은 LaTeX 문자열을 저장하고 KaTeX trust=false로 표시한다. 도움말은 데스크톱 옆, 좁은 화면 아래에 둔다.
+- 정렬 표의 선택만 바뀌면 DOM을 재생성하지 않는다. 셀 편집기를 포인터 시작에 보존해 클릭 손실을 방지한다.
